@@ -21,20 +21,25 @@ A Flask backend for a simple productivity app where users can sign up, log in, a
 
 ### 1. Clone the repository
 
-```
+
 bash
 git clone https://github.com/<your-username>/productivity-api.git
 cd productivity-api/server
-```
+
+
 
 ### 2. Create and activate the Pipenv environment
 
-```
+From the `server` directory:
+
+If you already have a `Pipfile`:
+
 bash
 pipenv install
 pipenv shell
 
-If you don’t have a Pipfile yet, install the dependencies manually:
+If you need to install dependencies manually:
+
 pipenv install \
   flask==2.2.2 \
   flask-sqlalchemy==3.0.3 \
@@ -48,35 +53,36 @@ pipenv install \
   pytest==7.2.0 \
   flask-bcrypt==1.0.1
 
-Then:
-bash
+
 pipenv shell
-```
+
 
 ### 3. Set up the database
-```
-From the server directory:
+
+From the `server` directory:
 bash
-pipenv run flask --app app:app db init  # only once
+pipenv run flask --app app:app db init
 pipenv run flask --app app:app db revision --autogenerate -m "create users and notes"
 pipenv run flask --app app:app db upgrade
-```
+
+
 ### 4. Run the server
 
-```
+From the `server` directory:
 bash
 pipenv run python app.py
-```
+
 
 ## Authentication
 
 Session-based auth using secure password hashing (Flask-Bcrypt).
 
-
-- POST /signup
+### POST `/signup`
 Create a new user and log them in.
 
-Request JSON:
+**Request JSON:**
+
+```json
 {
   "username": "alice",
   "password": "password123"
@@ -86,12 +92,14 @@ Responses:
 201 Created + user JSON on success
 400 Bad Request if username or password missing
 422 Unprocessable Entity on validation/uniqueness errors
+```
 
-
-- POST /login
+### POST `/login`
 Log in an existing user.
 
-Request JSON:
+**Request JSON:**
+
+```json
 {
   "username": "alice",
   "password": "password123"
@@ -101,17 +109,16 @@ Responses:
 200 OK + user JSON on success
 400 Bad Request if fields missing
 401 Unauthorized if credentials are invalid
+```
 
-
-GET /check_session
+#### GET /check_session
 Check if a user is currently logged in (session-based auto-login).
 
 Responses:
 200 OK + user JSON if logged in
 401 Unauthorized if no active session
 
-
-DELETE /logout
+### DELETE /logout
 Log out the current user.
 
 Responses:
