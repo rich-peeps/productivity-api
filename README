@@ -72,12 +72,25 @@ From the `server` directory:
 bash
 pipenv run python app.py
 
+## Endpoints
+
+- **POST `/signup`** – Create a new user and start a session.
+- **POST `/login`** – Log in an existing user and start a session.
+- **GET `/check_session`** – Return the current logged-in user, if any.
+- **DELETE `/logout`** – End the current user’s session.
+- **GET `/notes`** – Return a paginated list of the logged-in user’s notes.
+- **POST `/notes`** – Create a new note for the logged-in user.
+- **PATCH `/notes/<id>`** – Update a specific note (must belong to the logged-in user).
+- **DELETE `/notes/<id>`** – Delete a specific note (must belong to the logged-in user).
+
+---
 
 ## Authentication
 
 Session-based auth using secure password hashing (Flask-Bcrypt).
 
 ### POST `/signup`
+
 Create a new user and log them in.
 
 **Request JSON:**
@@ -87,14 +100,18 @@ Create a new user and log them in.
   "username": "alice",
   "password": "password123"
 }
-
-Responses:
-201 Created + user JSON on success
-400 Bad Request if username or password missing
-422 Unprocessable Entity on validation/uniqueness errors
 ```
 
+**Responses:**
+
+- `201 Created` + user JSON on success  
+- `400 Bad Request` if username or password missing  
+- `422 Unprocessable Entity` on validation/uniqueness errors  
+
+---
+
 ### POST `/login`
+
 Log in an existing user.
 
 **Request JSON:**
@@ -104,23 +121,31 @@ Log in an existing user.
   "username": "alice",
   "password": "password123"
 }
-
-Responses:
-200 OK + user JSON on success
-400 Bad Request if fields missing
-401 Unauthorized if credentials are invalid
 ```
 
-#### GET /check_session
-Check if a user is currently logged in (session-based auto-login).
+**Responses:**
 
-Responses:
-200 OK + user JSON if logged in
-401 Unauthorized if no active session
+- `200 OK` + user JSON on success  
+- `400 Bad Request` if fields missing  
+- `401 Unauthorized` if credentials are invalid 
 
-### DELETE /logout
+---
+
+### GET `/check_session`
+
+Check if a user is currently logged in (session-based auto-login)
+
+**Responses:**
+
+- `200 OK` + user JSON if logged in
+- `401 Unauthorized` if no active session
+
+
+### DELETE `/logout`
+
 Log out the current user.
 
-Responses:
-204 No Content on success
-401 Unauthorized if no active session
+**Responses:**
+
+- `204 No Content` on success
+- `401 Unauthorized` if no active session
